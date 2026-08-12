@@ -5,8 +5,16 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "dvc>=3.67.1",
+    "fastapi[all]>=0.141.1",
     "kagglehub>=1.0.2",
     "numpy>=2.4.6",
+    "opencv-python-headless>=5.0.0.93",
     "pandas>=3.0.5",
+    "pillow>=12.3.0",
     "setuptools>=84.0.0",
+    "tensorboard>=2.21.0",
+    "torch>=2.13.0",
+    "torchvision>=0.28.0",
+    "uvicorn>=0.52.1",
 ]

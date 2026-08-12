@@ -2,7 +2,7 @@ import os
 import kagglehub
 import shutil
 from config.data_ingestion_config import *
-from src.exception.custom_exception import NetworkSecurityException
+from src.exception.custom_exception import GunDetectionException
 from src.logging import logger
 import sys
 import zipfile
@@ -20,7 +20,7 @@ class DataIngestion:
                 logger.logging.info(f"Raw directory created at {raw_dir}")
             except Exception as e:
                 logger.error("Error while creating directory..")
-                raise NetworkSecurityException(e, sys)
+                raise GunDetectionException(e, sys)
         return raw_dir
 
     def extract_images_and_labels(self, path:str, raw_dir:str):
@@ -48,7 +48,7 @@ class DataIngestion:
 
         except Exception as e:
             logger.error("Error while extracting zip file..")
-            raise NetworkSecurityException(e, sys)
+            raise GunDetectionException(e, sys)
         
     
     def download_dataset(self, raw_dir:str):
@@ -59,7 +59,7 @@ class DataIngestion:
             self.extract_images_and_labels(path, raw_dir)
         except Exception as e:
             logger.error("Error while downloading...")
-            raise NetworkSecurityException(e, sys)
+            raise GunDetectionException(e, sys)
 
     def run(self):
         try:
@@ -68,7 +68,7 @@ class DataIngestion:
 
         except Exception as e:
             logger.error("Error in Data ingestion pipeline")
-            raise NetworkSecurityException(e, sys)
+            raise GunDetectionException(e, sys)
 
 if __name__ == "__main__":
     data_ingestion = DataIngestion(DATASET_NAME, TARGET_DIR)
