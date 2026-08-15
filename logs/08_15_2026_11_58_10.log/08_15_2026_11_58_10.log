@@ -1,0 +1,4 @@
+[ 2026-08-15 11:58:10,352 ] 20 root - INFO - Raw directory created at artifacts\raw
+[ 2026-08-15 11:58:12,069 ] 69 root - INFO - Download the data from C:\Users\LENOVO\.cache\kagglehub\datasets\issaisasank\guns-object-detection\versions\1
+[ 2026-08-15 11:58:17,217 ] 56 root - INFO - Images copied successfully to artifacts\raw\Images
+[ 2026-08-15 11:58:22,243 ] 56 root - INFO - Labels copied successfully to artifacts\raw\Labels

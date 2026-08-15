@@ -1,0 +1,6 @@
+[ 2026-08-15 11:51:24,971 ] 31 root - INFO - ModelTraining class initialized.
+[ 2026-08-15 11:51:25,939 ] 16 root - INFO - FasterRCNN Model Architectre initialized
+[ 2026-08-15 11:51:25,941 ] 36 root - INFO - Model moved to device
+[ 2026-08-15 11:51:25,942 ] 39 root - INFO - Optimizer initialized with learning rate 0.0001
+[ 2026-08-15 11:51:25,943 ] 62 root - ERROR - Error while splitting dataset: [WinError 3] The system cannot find the path specified: 'artifacts/raw\\Images'
+[ 2026-08-15 11:51:25,943 ] 111 root - ERROR - Error during training: Error occured in python script name [C:\Users\LENOVO\Documents\Gun-Model\src\components\model_training.py] line number [49] error message [[WinError 3] The system cannot find the path specified: 'artifacts/raw\\Images']

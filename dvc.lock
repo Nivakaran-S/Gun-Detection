@@ -1,0 +1,40 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python -m src.components.data_ingestion
+    deps:
+    - path: src/components/data_ingestion.py
+      hash: md5
+      md5: cc53023f96a4e2f2dd46cb470d3f3b08
+      size: 3350
+    outs:
+    - path: artifacts/raw/
+      hash: md5
+      md5: adfb9f01a07ced01f71d76b2cc3d7908.dir
+      size: 2442191
+      nfiles: 666
+  model_training:
+    cmd: python -m src.components.model_training
+    deps:
+    - path: artifacts/raw/
+      hash: md5
+      md5: adfb9f01a07ced01f71d76b2cc3d7908.dir
+      size: 2442191
+      nfiles: 666
+    - path: src/components/data_preprocessing.py
+      hash: md5
+      md5: 393c7739f864841e0f73f882b0c7db78
+      size: 2941
+    - path: src/components/model_architecture.py
+      hash: md5
+      md5: fe034d6b083b5f0ca9a98cf3011c67b3
+      size: 2514
+    - path: src/components/model_training.py
+      hash: md5
+      md5: 32d1a6c3d7aff07fecb9b7fd72ce5002
+      size: 5095
+    outs:
+    - path: artifacts/models/fasterrcnn.pth
+      hash: md5
+      md5: 2435d545962ade98ffa0da57aed8a906
+      size: 165724408

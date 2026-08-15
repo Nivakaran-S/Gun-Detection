@@ -1,15 +1,17 @@
 stages:
   data_ingestion:
-    cmd: python src/data_ingestion.py
+    cmd: python -m src.components.data_ingestion
     deps:
-      - src/data_ingestion.py
+      - src/components/data_ingestion.py
     outs:
       - artifacts/raw/
 
   model_training:
-    cmd: python src/model_training.py
+    cmd: python -m src.components.model_training
     deps:
-      - src/model_training.py
+      - src/components/model_training.py
+      - src/components/model_architecture.py
+      - src/components/data_preprocessing.py
       - artifacts/raw/
     outs:
       - artifacts/models/fasterrcnn.pth
